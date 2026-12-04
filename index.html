@@ -1,5 +1,213 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=/arcane-tricks/">
-<title>Arcane Tricks</title>
-<a href="/arcane-tricks/">Arcane Tricks</a>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacob Pagnotta</title>
+<meta name="description" content="Jacob Pagnotta: Computer Engineering grad in St. Catharines, Ontario. Healthcare integration support and full-stack projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f8fb; --surface: #ffffff; --text: #141a26; --muted: #5a6478; --line: #e3e7ef;
+  --accent: #2257d6; --accent-soft: #e8eefc; --chip: #eef1f6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --surface: #161b24; --text: #e8ecf3; --muted: #9aa4b6; --line: #252d3a;
+    --accent: #6d9bff; --accent-soft: #1a2540; --chip: #1f2632;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
+nav .name { font-weight: 800; color: var(--text); }
+nav .links { display: flex; gap: 20px; font-size: 15px; }
+nav .links a { color: var(--muted); }
+header { padding: 72px 0 48px; }
+.eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.1; margin: 10px 0 18px; letter-spacing: -.02em; }
+.lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 28px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover { text-decoration: none; filter: brightness(1.05); }
+section { padding: 40px 0; }
+h2 { font-size: 26px; margin: 0 0 22px; letter-spacing: -.01em; }
+.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; }
+.about p { margin: 0 0 14px; }
+.stats { display: grid; gap: 12px; align-content: start; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.stat b { display: block; font-size: 26px; color: var(--accent); }
+.stat span { color: var(--muted); font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.banner { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 52px; }
+.b1 { background: linear-gradient(135deg, #1f6f4a, #4fb286); }
+.b2 { background: linear-gradient(135deg, #3b2a7a, #8a5cf0); }
+.b3 { background: linear-gradient(135deg, #3f7a1f, #a6d64f); }
+.b4 { background: linear-gradient(135deg, #0b4f8a, #2fb8d6); }
+.card .body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.card h3 { margin: 0 0 4px; font-size: 20px; }
+.tag { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.card p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.card ul { margin: 0 0 14px; padding-left: 18px; font-size: 14.5px; }
+.card li { margin-bottom: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.chip { background: var(--chip); border-radius: 999px; padding: 3px 10px; font-size: 12.5px; color: var(--muted); }
+.card .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 14px; font-weight: 600; font-size: 15px; }
+.note { font-size: 13.5px; color: var(--muted); font-style: italic; }
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.skill { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.skill b { display: block; margin-bottom: 4px; }
+.skill span { color: var(--muted); font-size: 15px; }
+.contact { background: var(--accent-soft); border-radius: 18px; padding: 32px; text-align: center; }
+.contact p { color: var(--muted); max-width: 560px; margin: 0 auto 20px; }
+.contact .btns { justify-content: center; }
+footer { padding: 30px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+@media (max-width: 720px) {
+  nav .links { gap: 14px; font-size: 14px; }
+  nav .links .hide-sm { display: none; }
+  h1 br { display: none; }
+  header { padding: 48px 0 32px; }
+  .about, .grid, .skills { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .stat { padding: 12px; }
+  .stat b { font-size: 20px; }
+  .stat span { font-size: 12.5px; }
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="name" href="#top">Jacob Pagnotta</a>
+  <div class="links"><a href="#about" class="hide-sm">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<main id="top" class="wrap">
+<header>
+  <div class="eyebrow">Computer Engineer · St. Catharines, Ontario</div>
+  <h1>I fix problems at the source,<br>and I build things people use.</h1>
+  <p class="lead">Four years supporting healthcare integration software at iNTERFACEWARE, from Technical Support Engineer to Technical Manager. On my own time I build full-stack apps and games.</p>
+  <div class="btns">
+    <a class="btn primary" href="#projects">See my projects</a>
+    <a class="btn" href="https://github.com/pagnobi">GitHub</a>
+  </div>
+</header>
+
+<section id="about">
+  <h2>About me</h2>
+  <div class="about">
+    <div>
+      <p>I have a B.Eng. in Computer Engineering from the University of Guelph. At iNTERFACEWARE, makers of the Iguana healthcare integration engine, I debugged integration, API and data issues for hospitals and health-IT customers, then became the escalation point for enterprise accounts as Technical Manager.</p>
+      <p>I like making problems stop coming back. License activation was our biggest ticket category, so I built a self-serve activation page, and those tickets dropped by about 50%.</p>
+      <p>Outside of work I build things: a live budgeting app, a VR card game and a 3D game in Unity. I also run Lawn Care Plus, a small local service business.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>4 years</b><span>healthcare software support</span></div>
+      <div class="stat"><b>~50%</b><span>fewer license tickets after my self-serve page</span></div>
+      <div class="stat"><b>$5M+</b><span>in enterprise accounts I supported</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+
+    <article class="card">
+      <div class="banner b1">💰</div>
+      <div class="body">
+        <h3>North Finance</h3>
+        <div class="tag">Live budgeting app for Canadian households · Lead developer</div>
+        <p>Syncs real bank accounts and helps people track budgets, spending and net worth, with an AI advisor that only answers from the user's own data.</p>
+        <ul>
+          <li>Node.js / Express API on PostgreSQL, with live updates over WebSockets</li>
+          <li>Full auth: email verification, password reset, rate limiting, encrypted bank tokens</li>
+          <li>Plaid bank sync with verified webhooks; LLM transaction categorization</li>
+          <li>Docker on Fly.io, CI with ~25 test files on GitHub Actions</li>
+        </ul>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">Plaid</span><span class="chip">LLM</span><span class="chip">React Native</span><span class="chip">Docker</span></div>
+        <div class="actions"><a href="https://northfinance.ca">Visit site →</a></div>
+        <p class="note" style="margin:10px 0 0">Code is private because it handles real financial data. Happy to walk through it.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="banner b2">🃏</div>
+      <div class="body">
+        <h3>Arcane Tricks</h3>
+        <div class="tag">VR and browser card game</div>
+        <p>A trick-taking card game of wizards and jesters. Play in VR or the browser, solo against AI bots or online with friends.</p>
+        <ul>
+          <li>Three.js and WebXR, with peer-to-peer multiplayer over WebRTC</li>
+          <li>Automated tests simulate full online games to check the rules and that no hidden cards leak between players</li>
+        </ul>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Three.js</span><span class="chip">WebXR</span><span class="chip">WebRTC</span><span class="chip">Vitest</span></div>
+        <div class="actions"><a href="https://pagnobi.github.io/arcane-tricks/">Play →</a><a href="https://github.com/pagnobi/arcane-tricks">Code</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="banner b4">🐠</div>
+      <div class="body">
+        <h3>Fin &amp; Fury</h3>
+        <div class="tag">3D action game in Unity · In development</div>
+        <p>A survivor-style game where you play as a fish fighting waves of sea creatures on a coral reef, over a 20-minute run.</p>
+        <ul>
+          <li>4 elements with evolutions, 5 enemy tiers, 4 bosses and a save-backed upgrade shop</li>
+          <li>Reef arena and creatures built from code by editor tools; sound and music synthesized in code</li>
+          <li>Local split-screen co-op; online co-op for up to 6 over Steam is next</li>
+        </ul>
+        <div class="chips"><span class="chip">Unity 6</span><span class="chip">C#</span><span class="chip">URP</span></div>
+        <p class="note" style="margin:auto 0 0">Work in progress, so the code is private for now.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="banner b3">🌱</div>
+      <div class="body">
+        <h3>Cut Above</h3>
+        <div class="tag">3D browser game</div>
+        <p>A lawn mowing game that runs right in the browser, built with Three.js.</p>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Three.js</span></div>
+        <div class="actions"><a href="https://pagnobi.github.io/cut-above/">Play →</a><a href="https://github.com/pagnobi/cut-above">Code</a></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill"><b>Languages</b><span>JavaScript, TypeScript, Python, SQL, PowerShell, C#</span></div>
+    <div class="skill"><b>Web and mobile</b><span>Node.js, Express, React, React Native (Expo), REST APIs, WebSockets</span></div>
+    <div class="skill"><b>Data and cloud</b><span>PostgreSQL, Docker, Fly.io, GitHub Actions, Git</span></div>
+    <div class="skill"><b>Games</b><span>Unity 6, Three.js, WebXR</span></div>
+    <div class="skill"><b>Integrations</b><span>Plaid, LLM APIs, HL7 and healthcare interfaces</span></div>
+    <div class="skill"><b>Support</b><span>Production troubleshooting, root-cause analysis, documentation, Jira, Confluence</span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <h2>Let's talk</h2>
+    <p>I'm open to software, support engineering and integration roles in Niagara, Hamilton, the GTA or remote in Canada.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:jacobpagnotta@outlook.com">Email me</a>
+      <a class="btn" href="https://github.com/pagnobi">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Jacob Pagnotta</footer>
+</body>
+</html>
